@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="index.html" class="logo">
+        <span>T</span> Keerthana
+    </a>
+
+</header>
+
+
+<section class="contact">
+
+    <h2>Send Feedback</h2>
+
+    <form id="feedbackForm" class="feedback-form">
+
+    <input type="text"
+           id="name"
+           placeholder="Your Name"
+           required>
+
+    <input type="email"
+           id="email"
+           placeholder="Your Email"
+           required>
+
+    <textarea
+           id="message"
+           placeholder="Your Feedback"
+           required></textarea>
+
+    <button type="submit">
+        Send Feedback
+    </button>
+
+</form>
+
+<div id="successPopup" class="success-popup">
+
+    <div class="popup-box">
+
+        <div class="check-circle">✓</div>
+
+        <h2>Thank You!</h2>
+
+        <p>Your feedback has been submitted successfully.</p>
+
+        <button onclick="closePopup()">OK</button>
+
+    </div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>T Keerthana</h2>
+
+    <p>Email : keerthanat733@gmail.com</p>
+
+    <p>© 2026 All Rights Reserved</p>
+
+</footer>
+
+
+<!-- ADD SCRIPT HERE -->
+
+<script>
+
+emailjs.init("Pd-eqK6mCUcTEuzRX");
+
+document.getElementById("feedbackForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    emailjs.send(
+        "service_9rq92ax",
+        "template_m3uof7q",
+        {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            message: document.getElementById("message").value
+        }
+    )
+
+    .then(function(){
+
+        // Show custom success popup
+        document.getElementById("successPopup").style.display = "flex";
+
+        // Optional: Clear form fields
+        document.getElementById("feedbackForm").reset();
+
+    })
+
+    .catch(function(error){
+
+        console.log("EmailJS Error:", error);
+
+        // Optional: Show error popup/message
+        alert("Failed to send feedback. Please try again.");
+
+    });
+
+});
+
+function closePopup(){
+
+    window.location.href = "index.html";
+
+}
+
+</script>
+
+</body>
+</html>
